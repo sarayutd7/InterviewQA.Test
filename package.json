@@ -1,0 +1,21 @@
+{
+  "name": "interviewqa-test",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Cucumber automation test project for InterviewQA.Test (UI + API)",
+  "scripts": {
+    "test:ui": "cucumber-js --config config/cucumber.js --profile ui",
+    "test:api": "cucumber-js --config config/cucumber.js --profile api",
+    "test": "npm run test:ui && npm run test:api",
+    "report": "node src/reports/generate-report.js",
+    "posttest": "npm run report",
+    "install:browsers": "playwright install --with-deps chromium"
+  },
+  "devDependencies": {
+    "@cucumber/cucumber": "^10.9.0",
+    "@playwright/test": "^1.48.0",
+    "axios": "^1.7.7",
+    "cucumber-html-reporter": "^7.1.1",
+    "playwright": "^1.48.0"
+  }
+}
