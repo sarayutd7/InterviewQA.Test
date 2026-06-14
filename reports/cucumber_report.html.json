@@ -1,0 +1,2030 @@
+[
+  {
+    "description": "  As a client of the QA Practice API\n  I want to create and retrieve employees\n  So that the employee directory can be managed",
+    "elements": [
+      {
+        "description": "",
+        "id": "employees-api;create-a-new-employee-with-valid-data-returns-201",
+        "keyword": "Scenario",
+        "line": 8,
+        "name": "Create a new employee with valid data returns 201",
+        "steps": [
+          {
+            "arguments": [
+              {
+                "content": "{\n  \"firstName\": \"John\",\n  \"lastName\": \"Doe\",\n  \"email\": \"john.doe@example.com\",\n  \"dob\": \"1990-01-01\"\n}",
+                "line": 10
+              }
+            ],
+            "keyword": "When ",
+            "line": 9,
+            "name": "I send a POST request to \"/api/v1/employees\" with body:",
+            "match": {
+              "location": "src/step_definitions/api/employees.steps.js:5"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 888915667
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 18,
+            "name": "the response status code should be 201",
+            "match": {
+              "location": "src/step_definitions/api/employees.steps.js:13"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 1971000
+            }
+          }
+        ],
+        "tags": [
+          {
+            "name": "@api",
+            "line": 1
+          },
+          {
+            "name": "@positive",
+            "line": 7
+          }
+        ],
+        "type": "scenario",
+        "retried": 0
+      },
+      {
+        "description": "",
+        "id": "employees-api;create-a-new-employee-with-an-invalid-email-returns-400",
+        "keyword": "Scenario",
+        "line": 21,
+        "name": "Create a new employee with an invalid email returns 400",
+        "steps": [
+          {
+            "arguments": [
+              {
+                "content": "{\n  \"firstName\": \"John\",\n  \"lastName\": \"Doe\",\n  \"email\": \"invalid-email\",\n  \"dob\": \"1990-01-01\"\n}",
+                "line": 23
+              }
+            ],
+            "keyword": "When ",
+            "line": 22,
+            "name": "I send a POST request to \"/api/v1/employees\" with body:",
+            "match": {
+              "location": "src/step_definitions/api/employees.steps.js:5"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 316519042
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 31,
+            "name": "the response status code should be 400",
+            "match": {
+              "location": "src/step_definitions/api/employees.steps.js:13"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 570874
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 32,
+            "name": "the response body should contain a \"defaultMessage\" for field \"email\" with the message \"must be a well-formed email address\"",
+            "match": {
+              "location": "src/step_definitions/api/employees.steps.js:17"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 669499
+            }
+          }
+        ],
+        "tags": [
+          {
+            "name": "@api",
+            "line": 1
+          },
+          {
+            "name": "@negative",
+            "line": 20
+          }
+        ],
+        "type": "scenario",
+        "retried": 0
+      },
+      {
+        "description": "",
+        "id": "employees-api;get-an-existing-employee-by-id-returns-200",
+        "keyword": "Scenario",
+        "line": 35,
+        "name": "Get an existing employee by ID returns 200",
+        "steps": [
+          {
+            "arguments": [],
+            "keyword": "When ",
+            "line": 36,
+            "name": "I send a GET request to \"/api/v1/employees/1\"",
+            "match": {
+              "location": "src/step_definitions/api/employees.steps.js:9"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 133791083
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 37,
+            "name": "the response status code should be 200",
+            "match": {
+              "location": "src/step_definitions/api/employees.steps.js:13"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 497916
+            }
+          }
+        ],
+        "tags": [
+          {
+            "name": "@api",
+            "line": 1
+          },
+          {
+            "name": "@positive",
+            "line": 34
+          }
+        ],
+        "type": "scenario",
+        "retried": 0
+      },
+      {
+        "description": "",
+        "id": "employees-api;get-a-non-existing-employee-by-id-returns-404",
+        "keyword": "Scenario",
+        "line": 40,
+        "name": "Get a non-existing employee by ID returns 404",
+        "steps": [
+          {
+            "arguments": [],
+            "keyword": "When ",
+            "line": 41,
+            "name": "I send a GET request to \"/api/v1/employees/999999\"",
+            "match": {
+              "location": "src/step_definitions/api/employees.steps.js:9"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 54095624
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 42,
+            "name": "the response status code should be 404",
+            "match": {
+              "location": "src/step_definitions/api/employees.steps.js:13"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 585250
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 43,
+            "name": "the response body should be \"Employee not found with ID 999999\"",
+            "match": {
+              "location": "src/step_definitions/api/employees.steps.js:27"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 567625
+            }
+          }
+        ],
+        "tags": [
+          {
+            "name": "@api",
+            "line": 1
+          },
+          {
+            "name": "@negative",
+            "line": 39
+          }
+        ],
+        "type": "scenario",
+        "retried": 0
+      }
+    ],
+    "id": "employees-api",
+    "line": 2,
+    "keyword": "Feature",
+    "name": "Employees API",
+    "tags": [
+      {
+        "name": "@api",
+        "line": 1
+      }
+    ],
+    "uri": "src/features/api/employees.feature"
+  },
+  {
+    "description": "  As a logged in shopper\n  I want to add items to my cart with a given quantity\n  So that the total cost is calculated correctly before checkout",
+    "elements": [
+      {
+        "description": "",
+        "id": "step2---shopping-cart;add-items-to-cart-and-validate-the-total-price",
+        "keyword": "Scenario",
+        "line": 13,
+        "name": "Add items to cart and validate the total price",
+        "steps": [
+          {
+            "keyword": "Before",
+            "hidden": true,
+            "result": {
+              "status": "passed",
+              "duration": 189216250
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 8,
+            "name": "I navigate to the Login - Shop page",
+            "match": {
+              "location": "src/step_definitions/ui/login.steps.js:5"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 1767431583
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 9,
+            "name": "I login with email \"admin@admin.com\" and password \"admin123\"",
+            "match": {
+              "location": "src/step_definitions/ui/login.steps.js:10"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 189026083
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 10,
+            "name": "the product list has finished loading",
+            "match": {
+              "location": "src/step_definitions/ui/cart.steps.js:5"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 288568208
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "When ",
+            "line": 14,
+            "name": "I add the 1st product to the cart with quantity 2",
+            "match": {
+              "location": "src/step_definitions/ui/cart.steps.js:17"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 40102208
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 15,
+            "name": "I add the 2nd product to the cart with quantity 3",
+            "match": {
+              "location": "src/step_definitions/ui/cart.steps.js:18"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 46554041
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 16,
+            "name": "the cart total should equal the sum of price multiplied by quantity for each item",
+            "match": {
+              "location": "src/step_definitions/ui/cart.steps.js:22"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 11578500
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "When ",
+            "line": 17,
+            "name": "I click the \"PROCEED TO CHECKOUT\" button",
+            "match": {
+              "location": "src/step_definitions/ui/cart.steps.js:35"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 38615667
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 18,
+            "name": "the shipping details form should be displayed",
+            "match": {
+              "location": "src/step_definitions/ui/cart.steps.js:48"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 11232833
+            }
+          },
+          {
+            "keyword": "After",
+            "hidden": true,
+            "result": {
+              "status": "passed",
+              "duration": 5459792
+            }
+          }
+        ],
+        "tags": [
+          {
+            "name": "@ui",
+            "line": 1
+          },
+          {
+            "name": "@positive",
+            "line": 12
+          }
+        ],
+        "type": "scenario",
+        "retried": 0
+      }
+    ],
+    "id": "step2---shopping-cart",
+    "line": 2,
+    "keyword": "Feature",
+    "name": "Step2 - Shopping Cart",
+    "tags": [
+      {
+        "name": "@ui",
+        "line": 1
+      }
+    ],
+    "uri": "src/features/ui/cart.feature"
+  },
+  {
+    "description": "  As a shopper who submitted an order\n  I want to see my shipping address on the confirmation message\n  So that I can verify where my order will be shipped",
+    "elements": [
+      {
+        "description": "",
+        "id": "step4---order-confirmation;confirmation-message-displays-the-address-in-\"street,-city---country\"-format",
+        "keyword": "Scenario",
+        "line": 21,
+        "name": "Confirmation message displays the address in \"Street, City - Country\" format",
+        "steps": [
+          {
+            "keyword": "Before",
+            "hidden": true,
+            "result": {
+              "status": "passed",
+              "duration": 41420375
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 8,
+            "name": "I navigate to the Login - Shop page",
+            "match": {
+              "location": "src/step_definitions/ui/login.steps.js:5"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 1175055540
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 9,
+            "name": "I login with email \"admin@admin.com\" and password \"admin123\"",
+            "match": {
+              "location": "src/step_definitions/ui/login.steps.js:10"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 112833542
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 10,
+            "name": "the product list has finished loading",
+            "match": {
+              "location": "src/step_definitions/ui/cart.steps.js:5"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 219415165
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 11,
+            "name": "I add the 1st product to the cart with quantity 1",
+            "match": {
+              "location": "src/step_definitions/ui/cart.steps.js:17"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 34811208
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 12,
+            "name": "I click the \"PROCEED TO CHECKOUT\" button",
+            "match": {
+              "location": "src/step_definitions/ui/cart.steps.js:35"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 28669167
+            }
+          },
+          {
+            "arguments": [
+              {
+                "rows": [
+                  {
+                    "cells": [
+                      "phone",
+                      "0812345678"
+                    ]
+                  },
+                  {
+                    "cells": [
+                      "street",
+                      "5876 Little Streets"
+                    ]
+                  },
+                  {
+                    "cells": [
+                      "city",
+                      "Bangkok"
+                    ]
+                  },
+                  {
+                    "cells": [
+                      "country",
+                      "Thailand"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "keyword": "And ",
+            "line": 13,
+            "name": "I fill in the shipping details",
+            "match": {
+              "location": "src/step_definitions/ui/shipping.steps.js:5"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 13584166
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 18,
+            "name": "I click the \"Submit Order\" button",
+            "match": {
+              "location": "src/step_definitions/ui/cart.steps.js:35"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 34397624
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 22,
+            "name": "the confirmation message should display the address as \"5876 Little Streets, Bangkok - Thailand\"",
+            "match": {
+              "location": "src/step_definitions/ui/confirmation.steps.js:11"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 1322124
+            }
+          },
+          {
+            "keyword": "After",
+            "hidden": true,
+            "result": {
+              "status": "passed",
+              "duration": 2360415
+            }
+          }
+        ],
+        "tags": [
+          {
+            "name": "@ui",
+            "line": 1
+          },
+          {
+            "name": "@positive",
+            "line": 20
+          }
+        ],
+        "type": "scenario",
+        "retried": 0
+      }
+    ],
+    "id": "step4---order-confirmation",
+    "line": 2,
+    "keyword": "Feature",
+    "name": "Step4 - Order Confirmation",
+    "tags": [
+      {
+        "name": "@ui",
+        "line": 1
+      }
+    ],
+    "uri": "src/features/ui/confirmation.feature"
+  },
+  {
+    "description": "",
+    "elements": [
+      {
+        "description": "",
+        "id": "end-to-end---login,-add-to-cart,-submit-order;complete-shopping-flow-from-login-to-order-confirmation",
+        "keyword": "Scenario",
+        "line": 5,
+        "name": "Complete shopping flow from login to order confirmation",
+        "steps": [
+          {
+            "keyword": "Before",
+            "hidden": true,
+            "result": {
+              "status": "passed",
+              "duration": 49234875
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 6,
+            "name": "I navigate to the Login - Shop page",
+            "match": {
+              "location": "src/step_definitions/ui/login.steps.js:5"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 1166195999
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "When ",
+            "line": 7,
+            "name": "I login with email \"admin@admin.com\" and password \"admin123\"",
+            "match": {
+              "location": "src/step_definitions/ui/login.steps.js:10"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 116034041
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 8,
+            "name": "I should be logged in and see the shopping cart",
+            "match": {
+              "location": "src/step_definitions/ui/login.steps.js:15"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 4137083
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 9,
+            "name": "the product list has finished loading",
+            "match": {
+              "location": "src/step_definitions/ui/cart.steps.js:5"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 198238250
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "When ",
+            "line": 10,
+            "name": "I add the 1st product to the cart with quantity 2",
+            "match": {
+              "location": "src/step_definitions/ui/cart.steps.js:17"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 34030958
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 11,
+            "name": "I add the 2nd product to the cart with quantity 3",
+            "match": {
+              "location": "src/step_definitions/ui/cart.steps.js:18"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 30868709
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 12,
+            "name": "the cart total should equal the sum of price multiplied by quantity for each item",
+            "match": {
+              "location": "src/step_definitions/ui/cart.steps.js:22"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 6567833
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "When ",
+            "line": 13,
+            "name": "I click the \"PROCEED TO CHECKOUT\" button",
+            "match": {
+              "location": "src/step_definitions/ui/cart.steps.js:35"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 41914875
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 14,
+            "name": "the shipping details form should be displayed",
+            "match": {
+              "location": "src/step_definitions/ui/cart.steps.js:48"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 7285957
+            }
+          },
+          {
+            "arguments": [
+              {
+                "rows": [
+                  {
+                    "cells": [
+                      "phone",
+                      "0812345678"
+                    ]
+                  },
+                  {
+                    "cells": [
+                      "street",
+                      "5876 Little Streets"
+                    ]
+                  },
+                  {
+                    "cells": [
+                      "city",
+                      "Bangkok"
+                    ]
+                  },
+                  {
+                    "cells": [
+                      "country",
+                      "Thailand"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "keyword": "When ",
+            "line": 15,
+            "name": "I fill in the shipping details",
+            "match": {
+              "location": "src/step_definitions/ui/shipping.steps.js:5"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 12311958
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 20,
+            "name": "I click the \"Submit Order\" button",
+            "match": {
+              "location": "src/step_definitions/ui/cart.steps.js:35"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 27341166
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 21,
+            "name": "the order confirmation message should be displayed",
+            "match": {
+              "location": "src/step_definitions/ui/confirmation.steps.js:5"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 2916874
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 22,
+            "name": "the confirmation message should display the address as \"5876 Little Streets, Bangkok - Thailand\"",
+            "match": {
+              "location": "src/step_definitions/ui/confirmation.steps.js:11"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 1050750
+            }
+          },
+          {
+            "keyword": "After",
+            "hidden": true,
+            "result": {
+              "status": "passed",
+              "duration": 2543542
+            }
+          }
+        ],
+        "tags": [
+          {
+            "name": "@ui",
+            "line": 1
+          },
+          {
+            "name": "@e2e",
+            "line": 1
+          },
+          {
+            "name": "@positive",
+            "line": 4
+          }
+        ],
+        "type": "scenario",
+        "retried": 0
+      }
+    ],
+    "id": "end-to-end---login,-add-to-cart,-submit-order",
+    "line": 2,
+    "keyword": "Feature",
+    "name": "End to End - Login, Add to Cart, Submit Order",
+    "tags": [
+      {
+        "name": "@ui",
+        "line": 1
+      },
+      {
+        "name": "@e2e",
+        "line": 1
+      }
+    ],
+    "uri": "src/features/ui/e2e.feature"
+  },
+  {
+    "description": "  As a shopper\n  I want to log in with my credentials\n  So that I can access the products and shopping cart",
+    "elements": [
+      {
+        "description": "",
+        "id": "step1---login-shop;successful-login-with-valid-credentials",
+        "keyword": "Scenario",
+        "line": 11,
+        "name": "Successful login with valid credentials",
+        "steps": [
+          {
+            "keyword": "Before",
+            "hidden": true,
+            "result": {
+              "status": "passed",
+              "duration": 33354457
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 8,
+            "name": "I navigate to the Login - Shop page",
+            "match": {
+              "location": "src/step_definitions/ui/login.steps.js:5"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 1180509957
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "When ",
+            "line": 12,
+            "name": "I login with email \"admin@admin.com\" and password \"admin123\"",
+            "match": {
+              "location": "src/step_definitions/ui/login.steps.js:10"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 115699999
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 13,
+            "name": "I should be logged in and see the shopping cart",
+            "match": {
+              "location": "src/step_definitions/ui/login.steps.js:15"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 4087625
+            }
+          },
+          {
+            "keyword": "After",
+            "hidden": true,
+            "result": {
+              "status": "passed",
+              "duration": 2390333
+            }
+          }
+        ],
+        "tags": [
+          {
+            "name": "@ui",
+            "line": 1
+          },
+          {
+            "name": "@positive",
+            "line": 10
+          }
+        ],
+        "type": "scenario",
+        "retried": 0
+      },
+      {
+        "description": "",
+        "id": "step1---login-shop;failed-login-with-invalid-credentials",
+        "keyword": "Scenario Outline",
+        "line": 22,
+        "name": "Failed login with invalid credentials",
+        "steps": [
+          {
+            "keyword": "Before",
+            "hidden": true,
+            "result": {
+              "status": "passed",
+              "duration": 34694499
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 8,
+            "name": "I navigate to the Login - Shop page",
+            "match": {
+              "location": "src/step_definitions/ui/login.steps.js:5"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 1204818708
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "When ",
+            "line": 17,
+            "name": "I login with email \"admin@admin.com\" and password \"wrongpass\"",
+            "match": {
+              "location": "src/step_definitions/ui/login.steps.js:10"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 107514750
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 18,
+            "name": "I should see an error message \"Bad credentials! Please try again! Make sure that you've registered.\"",
+            "match": {
+              "location": "src/step_definitions/ui/login.steps.js:19"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 7974458
+            }
+          },
+          {
+            "keyword": "After",
+            "hidden": true,
+            "result": {
+              "status": "passed",
+              "duration": 2313749
+            }
+          }
+        ],
+        "tags": [
+          {
+            "name": "@ui",
+            "line": 1
+          },
+          {
+            "name": "@negative",
+            "line": 15
+          }
+        ],
+        "type": "scenario",
+        "retried": 0
+      },
+      {
+        "description": "",
+        "id": "step1---login-shop;failed-login-with-invalid-credentials",
+        "keyword": "Scenario Outline",
+        "line": 23,
+        "name": "Failed login with invalid credentials",
+        "steps": [
+          {
+            "keyword": "Before",
+            "hidden": true,
+            "result": {
+              "status": "passed",
+              "duration": 39550416
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 8,
+            "name": "I navigate to the Login - Shop page",
+            "match": {
+              "location": "src/step_definitions/ui/login.steps.js:5"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 1179653292
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "When ",
+            "line": 17,
+            "name": "I login with email \"wrong@admin.com\" and password \"admin123\"",
+            "match": {
+              "location": "src/step_definitions/ui/login.steps.js:10"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 115396416
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 18,
+            "name": "I should see an error message \"Bad credentials! Please try again! Make sure that you've registered.\"",
+            "match": {
+              "location": "src/step_definitions/ui/login.steps.js:19"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 6506874
+            }
+          },
+          {
+            "keyword": "After",
+            "hidden": true,
+            "result": {
+              "status": "passed",
+              "duration": 2476292
+            }
+          }
+        ],
+        "tags": [
+          {
+            "name": "@ui",
+            "line": 1
+          },
+          {
+            "name": "@negative",
+            "line": 15
+          }
+        ],
+        "type": "scenario",
+        "retried": 0
+      },
+      {
+        "description": "",
+        "id": "step1---login-shop;failed-login-with-invalid-credentials",
+        "keyword": "Scenario Outline",
+        "line": 24,
+        "name": "Failed login with invalid credentials",
+        "steps": [
+          {
+            "keyword": "Before",
+            "hidden": true,
+            "result": {
+              "status": "passed",
+              "duration": 46412833
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 8,
+            "name": "I navigate to the Login - Shop page",
+            "match": {
+              "location": "src/step_definitions/ui/login.steps.js:5"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 1246445374
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "When ",
+            "line": 17,
+            "name": "I login with email \"wrong@admin.com\" and password \"wrongpass\"",
+            "match": {
+              "location": "src/step_definitions/ui/login.steps.js:10"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 98510750
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 18,
+            "name": "I should see an error message \"Bad credentials! Please try again! Make sure that you've registered.\"",
+            "match": {
+              "location": "src/step_definitions/ui/login.steps.js:19"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 7493959
+            }
+          },
+          {
+            "keyword": "After",
+            "hidden": true,
+            "result": {
+              "status": "passed",
+              "duration": 3811959
+            }
+          }
+        ],
+        "tags": [
+          {
+            "name": "@ui",
+            "line": 1
+          },
+          {
+            "name": "@negative",
+            "line": 15
+          }
+        ],
+        "type": "scenario",
+        "retried": 0
+      }
+    ],
+    "id": "step1---login-shop",
+    "line": 2,
+    "keyword": "Feature",
+    "name": "Step1 - Login Shop",
+    "tags": [
+      {
+        "name": "@ui",
+        "line": 1
+      }
+    ],
+    "uri": "src/features/ui/login.feature"
+  },
+  {
+    "description": "  As a logged in shopper with items in my cart\n  I want to submit my shipping details\n  So that my order can be registered",
+    "elements": [
+      {
+        "description": "",
+        "id": "step3---shopping-details;submit-order-when-all-required-fields-are-filled-in",
+        "keyword": "Scenario",
+        "line": 15,
+        "name": "Submit order when all required fields are filled in",
+        "steps": [
+          {
+            "keyword": "Before",
+            "hidden": true,
+            "result": {
+              "status": "passed",
+              "duration": 33106207
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 8,
+            "name": "I navigate to the Login - Shop page",
+            "match": {
+              "location": "src/step_definitions/ui/login.steps.js:5"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 1312245167
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 9,
+            "name": "I login with email \"admin@admin.com\" and password \"admin123\"",
+            "match": {
+              "location": "src/step_definitions/ui/login.steps.js:10"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 108956459
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 10,
+            "name": "the product list has finished loading",
+            "match": {
+              "location": "src/step_definitions/ui/cart.steps.js:5"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 287444250
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 11,
+            "name": "I add the 1st product to the cart with quantity 1",
+            "match": {
+              "location": "src/step_definitions/ui/cart.steps.js:17"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 33853499
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 12,
+            "name": "I click the \"PROCEED TO CHECKOUT\" button",
+            "match": {
+              "location": "src/step_definitions/ui/cart.steps.js:35"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 30010709
+            }
+          },
+          {
+            "arguments": [
+              {
+                "rows": [
+                  {
+                    "cells": [
+                      "phone",
+                      "0812345678"
+                    ]
+                  },
+                  {
+                    "cells": [
+                      "street",
+                      "5876 Little Streets"
+                    ]
+                  },
+                  {
+                    "cells": [
+                      "city",
+                      "Bangkok"
+                    ]
+                  },
+                  {
+                    "cells": [
+                      "country",
+                      "Thailand"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "keyword": "When ",
+            "line": 16,
+            "name": "I fill in the shipping details",
+            "match": {
+              "location": "src/step_definitions/ui/shipping.steps.js:5"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 12374583
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 21,
+            "name": "I click the \"Submit Order\" button",
+            "match": {
+              "location": "src/step_definitions/ui/cart.steps.js:35"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 33277125
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 22,
+            "name": "the order confirmation message should be displayed",
+            "match": {
+              "location": "src/step_definitions/ui/confirmation.steps.js:5"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 3903917
+            }
+          },
+          {
+            "keyword": "After",
+            "hidden": true,
+            "result": {
+              "status": "passed",
+              "duration": 2602832
+            }
+          }
+        ],
+        "tags": [
+          {
+            "name": "@ui",
+            "line": 1
+          },
+          {
+            "name": "@positive",
+            "line": 14
+          }
+        ],
+        "type": "scenario",
+        "retried": 0
+      },
+      {
+        "description": "",
+        "id": "step3---shopping-details;cannot-submit-order-when-a-required-field-is-missing",
+        "keyword": "Scenario Outline",
+        "line": 36,
+        "name": "Cannot submit order when a required field is missing",
+        "steps": [
+          {
+            "keyword": "Before",
+            "hidden": true,
+            "result": {
+              "status": "passed",
+              "duration": 34427792
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 8,
+            "name": "I navigate to the Login - Shop page",
+            "match": {
+              "location": "src/step_definitions/ui/login.steps.js:5"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 1186682624
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 9,
+            "name": "I login with email \"admin@admin.com\" and password \"admin123\"",
+            "match": {
+              "location": "src/step_definitions/ui/login.steps.js:10"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 189675916
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 10,
+            "name": "the product list has finished loading",
+            "match": {
+              "location": "src/step_definitions/ui/cart.steps.js:5"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 198713165
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 11,
+            "name": "I add the 1st product to the cart with quantity 1",
+            "match": {
+              "location": "src/step_definitions/ui/cart.steps.js:17"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 21047042
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 12,
+            "name": "I click the \"PROCEED TO CHECKOUT\" button",
+            "match": {
+              "location": "src/step_definitions/ui/cart.steps.js:35"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 29963833
+            }
+          },
+          {
+            "arguments": [
+              {
+                "rows": [
+                  {
+                    "cells": [
+                      "phone",
+                      ""
+                    ]
+                  },
+                  {
+                    "cells": [
+                      "street",
+                      "5876 Little Streets"
+                    ]
+                  },
+                  {
+                    "cells": [
+                      "city",
+                      "Bangkok"
+                    ]
+                  },
+                  {
+                    "cells": [
+                      "country",
+                      "Thailand"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "keyword": "When ",
+            "line": 26,
+            "name": "I fill in the shipping details",
+            "match": {
+              "location": "src/step_definitions/ui/shipping.steps.js:5"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 7627415
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 31,
+            "name": "I click the \"Submit Order\" button",
+            "match": {
+              "location": "src/step_definitions/ui/cart.steps.js:35"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 63852499
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 32,
+            "name": "the shipping details form should remain displayed",
+            "match": {
+              "location": "src/step_definitions/ui/shipping.steps.js:16"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 9534499
+            }
+          },
+          {
+            "keyword": "After",
+            "hidden": true,
+            "result": {
+              "status": "passed",
+              "duration": 3769792
+            }
+          }
+        ],
+        "tags": [
+          {
+            "name": "@ui",
+            "line": 1
+          },
+          {
+            "name": "@negative",
+            "line": 24
+          }
+        ],
+        "type": "scenario",
+        "retried": 0
+      },
+      {
+        "description": "",
+        "id": "step3---shopping-details;cannot-submit-order-when-a-required-field-is-missing",
+        "keyword": "Scenario Outline",
+        "line": 37,
+        "name": "Cannot submit order when a required field is missing",
+        "steps": [
+          {
+            "keyword": "Before",
+            "hidden": true,
+            "result": {
+              "status": "passed",
+              "duration": 40578125
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 8,
+            "name": "I navigate to the Login - Shop page",
+            "match": {
+              "location": "src/step_definitions/ui/login.steps.js:5"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 1339998332
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 9,
+            "name": "I login with email \"admin@admin.com\" and password \"admin123\"",
+            "match": {
+              "location": "src/step_definitions/ui/login.steps.js:10"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 101865041
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 10,
+            "name": "the product list has finished loading",
+            "match": {
+              "location": "src/step_definitions/ui/cart.steps.js:5"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 290654374
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 11,
+            "name": "I add the 1st product to the cart with quantity 1",
+            "match": {
+              "location": "src/step_definitions/ui/cart.steps.js:17"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 61611958
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 12,
+            "name": "I click the \"PROCEED TO CHECKOUT\" button",
+            "match": {
+              "location": "src/step_definitions/ui/cart.steps.js:35"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 29656790
+            }
+          },
+          {
+            "arguments": [
+              {
+                "rows": [
+                  {
+                    "cells": [
+                      "phone",
+                      "0812345678"
+                    ]
+                  },
+                  {
+                    "cells": [
+                      "street",
+                      ""
+                    ]
+                  },
+                  {
+                    "cells": [
+                      "city",
+                      "Bangkok"
+                    ]
+                  },
+                  {
+                    "cells": [
+                      "country",
+                      "Thailand"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "keyword": "When ",
+            "line": 26,
+            "name": "I fill in the shipping details",
+            "match": {
+              "location": "src/step_definitions/ui/shipping.steps.js:5"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 8027041
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 31,
+            "name": "I click the \"Submit Order\" button",
+            "match": {
+              "location": "src/step_definitions/ui/cart.steps.js:35"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 50735832
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 32,
+            "name": "the shipping details form should remain displayed",
+            "match": {
+              "location": "src/step_definitions/ui/shipping.steps.js:16"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 11823540
+            }
+          },
+          {
+            "keyword": "After",
+            "hidden": true,
+            "result": {
+              "status": "passed",
+              "duration": 4834041
+            }
+          }
+        ],
+        "tags": [
+          {
+            "name": "@ui",
+            "line": 1
+          },
+          {
+            "name": "@negative",
+            "line": 24
+          }
+        ],
+        "type": "scenario",
+        "retried": 0
+      },
+      {
+        "description": "",
+        "id": "step3---shopping-details;cannot-submit-order-when-a-required-field-is-missing",
+        "keyword": "Scenario Outline",
+        "line": 38,
+        "name": "Cannot submit order when a required field is missing",
+        "steps": [
+          {
+            "keyword": "Before",
+            "hidden": true,
+            "result": {
+              "status": "passed",
+              "duration": 262839541
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 8,
+            "name": "I navigate to the Login - Shop page",
+            "match": {
+              "location": "src/step_definitions/ui/login.steps.js:5"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 1497810499
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 9,
+            "name": "I login with email \"admin@admin.com\" and password \"admin123\"",
+            "match": {
+              "location": "src/step_definitions/ui/login.steps.js:10"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 127584417
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 10,
+            "name": "the product list has finished loading",
+            "match": {
+              "location": "src/step_definitions/ui/cart.steps.js:5"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 256957749
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 11,
+            "name": "I add the 1st product to the cart with quantity 1",
+            "match": {
+              "location": "src/step_definitions/ui/cart.steps.js:17"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 34490083
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 12,
+            "name": "I click the \"PROCEED TO CHECKOUT\" button",
+            "match": {
+              "location": "src/step_definitions/ui/cart.steps.js:35"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 54743875
+            }
+          },
+          {
+            "arguments": [
+              {
+                "rows": [
+                  {
+                    "cells": [
+                      "phone",
+                      "0812345678"
+                    ]
+                  },
+                  {
+                    "cells": [
+                      "street",
+                      "5876 Little Streets"
+                    ]
+                  },
+                  {
+                    "cells": [
+                      "city",
+                      ""
+                    ]
+                  },
+                  {
+                    "cells": [
+                      "country",
+                      "Thailand"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "keyword": "When ",
+            "line": 26,
+            "name": "I fill in the shipping details",
+            "match": {
+              "location": "src/step_definitions/ui/shipping.steps.js:5"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 17073749
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 31,
+            "name": "I click the \"Submit Order\" button",
+            "match": {
+              "location": "src/step_definitions/ui/cart.steps.js:35"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 35597916
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 32,
+            "name": "the shipping details form should remain displayed",
+            "match": {
+              "location": "src/step_definitions/ui/shipping.steps.js:16"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 11988208
+            }
+          },
+          {
+            "keyword": "After",
+            "hidden": true,
+            "result": {
+              "status": "passed",
+              "duration": 4411415
+            }
+          }
+        ],
+        "tags": [
+          {
+            "name": "@ui",
+            "line": 1
+          },
+          {
+            "name": "@negative",
+            "line": 24
+          }
+        ],
+        "type": "scenario",
+        "retried": 0
+      },
+      {
+        "description": "",
+        "id": "step3---shopping-details;cannot-submit-order-when-a-required-field-is-missing",
+        "keyword": "Scenario Outline",
+        "line": 39,
+        "name": "Cannot submit order when a required field is missing",
+        "steps": [
+          {
+            "keyword": "Before",
+            "hidden": true,
+            "result": {
+              "status": "passed",
+              "duration": 79300375
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 8,
+            "name": "I navigate to the Login - Shop page",
+            "match": {
+              "location": "src/step_definitions/ui/login.steps.js:5"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 1284390999
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 9,
+            "name": "I login with email \"admin@admin.com\" and password \"admin123\"",
+            "match": {
+              "location": "src/step_definitions/ui/login.steps.js:10"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 134778874
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 10,
+            "name": "the product list has finished loading",
+            "match": {
+              "location": "src/step_definitions/ui/cart.steps.js:5"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 204639833
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 11,
+            "name": "I add the 1st product to the cart with quantity 1",
+            "match": {
+              "location": "src/step_definitions/ui/cart.steps.js:17"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 31361791
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 12,
+            "name": "I click the \"PROCEED TO CHECKOUT\" button",
+            "match": {
+              "location": "src/step_definitions/ui/cart.steps.js:35"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 31983874
+            }
+          },
+          {
+            "arguments": [
+              {
+                "rows": [
+                  {
+                    "cells": [
+                      "phone",
+                      "0812345678"
+                    ]
+                  },
+                  {
+                    "cells": [
+                      "street",
+                      "5876 Little Streets"
+                    ]
+                  },
+                  {
+                    "cells": [
+                      "city",
+                      "Bangkok"
+                    ]
+                  },
+                  {
+                    "cells": [
+                      "country",
+                      "Select a country..."
+                    ]
+                  }
+                ]
+              }
+            ],
+            "keyword": "When ",
+            "line": 26,
+            "name": "I fill in the shipping details",
+            "match": {
+              "location": "src/step_definitions/ui/shipping.steps.js:5"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 12635666
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 31,
+            "name": "I click the \"Submit Order\" button",
+            "match": {
+              "location": "src/step_definitions/ui/cart.steps.js:35"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 34254709
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 32,
+            "name": "the shipping details form should remain displayed",
+            "match": {
+              "location": "src/step_definitions/ui/shipping.steps.js:16"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 12996708
+            }
+          },
+          {
+            "keyword": "After",
+            "hidden": true,
+            "result": {
+              "status": "passed",
+              "duration": 2686749
+            }
+          }
+        ],
+        "tags": [
+          {
+            "name": "@ui",
+            "line": 1
+          },
+          {
+            "name": "@negative",
+            "line": 24
+          }
+        ],
+        "type": "scenario",
+        "retried": 0
+      }
+    ],
+    "id": "step3---shopping-details",
+    "line": 2,
+    "keyword": "Feature",
+    "name": "Step3 - Shopping Details",
+    "tags": [
+      {
+        "name": "@ui",
+        "line": 1
+      }
+    ],
+    "uri": "src/features/ui/shipping.feature"
+  }
+]

@@ -1,0 +1,238 @@
+[
+  {
+    "description": "  As a client of the QA Practice API\n  I want to create and retrieve employees\n  So that the employee directory can be managed",
+    "elements": [
+      {
+        "description": "",
+        "id": "employees-api;create-a-new-employee-with-valid-data-returns-201",
+        "keyword": "Scenario",
+        "line": 8,
+        "name": "Create a new employee with valid data returns 201",
+        "steps": [
+          {
+            "arguments": [
+              {
+                "content": "{\n  \"firstName\": \"John\",\n  \"lastName\": \"Doe\",\n  \"email\": \"john.doe@example.com\",\n  \"dob\": \"1990-01-01\"\n}",
+                "line": 10
+              }
+            ],
+            "keyword": "When ",
+            "line": 9,
+            "name": "I send a POST request to \"/api/v1/employees\" with body:",
+            "match": {
+              "location": "src/step_definitions/api/employees.steps.js:5"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 888915667
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 18,
+            "name": "the response status code should be 201",
+            "match": {
+              "location": "src/step_definitions/api/employees.steps.js:13"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 1971000
+            }
+          }
+        ],
+        "tags": [
+          {
+            "name": "@api",
+            "line": 1
+          },
+          {
+            "name": "@positive",
+            "line": 7
+          }
+        ],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "employees-api;create-a-new-employee-with-an-invalid-email-returns-400",
+        "keyword": "Scenario",
+        "line": 21,
+        "name": "Create a new employee with an invalid email returns 400",
+        "steps": [
+          {
+            "arguments": [
+              {
+                "content": "{\n  \"firstName\": \"John\",\n  \"lastName\": \"Doe\",\n  \"email\": \"invalid-email\",\n  \"dob\": \"1990-01-01\"\n}",
+                "line": 23
+              }
+            ],
+            "keyword": "When ",
+            "line": 22,
+            "name": "I send a POST request to \"/api/v1/employees\" with body:",
+            "match": {
+              "location": "src/step_definitions/api/employees.steps.js:5"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 316519042
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 31,
+            "name": "the response status code should be 400",
+            "match": {
+              "location": "src/step_definitions/api/employees.steps.js:13"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 570874
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 32,
+            "name": "the response body should contain a \"defaultMessage\" for field \"email\" with the message \"must be a well-formed email address\"",
+            "match": {
+              "location": "src/step_definitions/api/employees.steps.js:17"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 669499
+            }
+          }
+        ],
+        "tags": [
+          {
+            "name": "@api",
+            "line": 1
+          },
+          {
+            "name": "@negative",
+            "line": 20
+          }
+        ],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "employees-api;get-an-existing-employee-by-id-returns-200",
+        "keyword": "Scenario",
+        "line": 35,
+        "name": "Get an existing employee by ID returns 200",
+        "steps": [
+          {
+            "arguments": [],
+            "keyword": "When ",
+            "line": 36,
+            "name": "I send a GET request to \"/api/v1/employees/1\"",
+            "match": {
+              "location": "src/step_definitions/api/employees.steps.js:9"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 133791083
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 37,
+            "name": "the response status code should be 200",
+            "match": {
+              "location": "src/step_definitions/api/employees.steps.js:13"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 497916
+            }
+          }
+        ],
+        "tags": [
+          {
+            "name": "@api",
+            "line": 1
+          },
+          {
+            "name": "@positive",
+            "line": 34
+          }
+        ],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "employees-api;get-a-non-existing-employee-by-id-returns-404",
+        "keyword": "Scenario",
+        "line": 40,
+        "name": "Get a non-existing employee by ID returns 404",
+        "steps": [
+          {
+            "arguments": [],
+            "keyword": "When ",
+            "line": 41,
+            "name": "I send a GET request to \"/api/v1/employees/999999\"",
+            "match": {
+              "location": "src/step_definitions/api/employees.steps.js:9"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 54095624
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 42,
+            "name": "the response status code should be 404",
+            "match": {
+              "location": "src/step_definitions/api/employees.steps.js:13"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 585250
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 43,
+            "name": "the response body should be \"Employee not found with ID 999999\"",
+            "match": {
+              "location": "src/step_definitions/api/employees.steps.js:27"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 567625
+            }
+          }
+        ],
+        "tags": [
+          {
+            "name": "@api",
+            "line": 1
+          },
+          {
+            "name": "@negative",
+            "line": 39
+          }
+        ],
+        "type": "scenario"
+      }
+    ],
+    "id": "employees-api",
+    "line": 2,
+    "keyword": "Feature",
+    "name": "Employees API",
+    "tags": [
+      {
+        "name": "@api",
+        "line": 1
+      }
+    ],
+    "uri": "src/features/api/employees.feature"
+  }
+]
