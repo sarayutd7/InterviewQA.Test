@@ -17,7 +17,7 @@ Then('I should be logged in and see the shopping cart', async function () {
 });
 
 Then('I should see an error message {string}', async function (expectedMessage) {
-  const message = this.page.locator('#message');
+  const message = this.page.locator('#message').first();
   await expect(message).toBeVisible();
   await expect(message).toHaveClass(/alert-danger/);
   await expect(message).toContainText(expectedMessage);

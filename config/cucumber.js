@@ -1,7 +1,6 @@
 const common = {
   require: ['src/support/**/*.js', 'src/step_definitions/**/*.js'],
   format: ['progress-bar'],
-  publishQuiet: true,
 };
 
 module.exports = {
